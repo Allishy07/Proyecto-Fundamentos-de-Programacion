@@ -1,0 +1,8 @@
+Correcciones - Proyecto Final
+
+Hola profesor, solicito la revision del Avance 1 (Planteamiento de la situacion problema), que fue entregado a tiempo y ya quedo actualizado con todas sus observaciones:
+
+- Amplie el proyecto para cubrir los temas del curso (conversion de lb a kg con constante, calculo de volumen total, 1RM, repeticiones totales, limpieza de cadenas, matrices y funciones separadas en funciones.py).
+- Puse el algoritmo directamente en el repositorio dentro del archivo README.md.
+- Agregue el tipo de dato de cada entrada y salida (int, float, str).
+- Ordene los pasos del proceso con numeracion unica (4.1, 4.1.1, etc.) y controle la repeticion directamente con la variable opcion del ciclo Mientras.
