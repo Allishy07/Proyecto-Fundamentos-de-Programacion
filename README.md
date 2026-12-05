@@ -12,72 +12,79 @@ En este proyecto se espera realizar un gestor de rutinas de levantamiento de pes
 
 ### Entrada
 
-* Opción del menú (1 a 8).
-* Nombre del ejercicio.
-* Peso del ejercicio y unidad (kg o lb).
-* Número de series.
-* Número de repeticiones.
-* Número de ejercicio y nuevo valor (al editar en `rutinas.txt`).
+* opcion (int): numero entero del 1 al 8 para elegir una accion del menu.
+* nombre_crudo (str): texto con el nombre del ejercicio.
+* p_ejercicio (float): numero decimal con el peso levantado.
+* unidad (str): texto para indicar si el peso es en kg o lb.
+* num_series (int): numero entero con la cantidad de series.
+* num_rep (int): numero entero con la cantidad de repeticiones.
+* fila (int): numero entero con la posicion del ejercicio a editar.
+* columna (int): numero entero del 1 al 3 para elegir peso, series o repeticiones.
+* nuevo_valor (float o int): nuevo dato numerico para actualizar el ejercicio.
 
 ### Proceso
 
 Inicio
 
-1. Llamar a la función principal `main()`.
-2. Definir constante `FACTOR_LB_A_KG = 0.453592`.
-3. Iniciar una lista vacía llamada `rutina_actual` y `opcion = 0`.
-4. Mientras `opcion` sea diferente de 8:
-   * Mostrar menú de opciones (1 a 8).
-   * Leer y validar `opcion`.
-   * Si `opcion` es igual a 1 (Agregar ejercicio):
-     * Insertar y limpiar nombre del ejercicio.
-     * Insertar peso del ejercicio y unidad (`kg` o `lb`).
-     * Si la unidad es `lb`, convertir el peso a kilogramos multiplicando por `FACTOR_LB_A_KG`.
-     * Insertar número de series y número de repeticiones.
-     * Calcular volumen total del ejercicio.
-     * Agrupar los datos (`nombre`, `peso_en_kg`, `num_series`, `num_rep`, `volumen`) y guardar en `rutina_actual`.
-   * Si `opcion` es igual a 2 (Calcular 1RM):
-     * Insertar número de repeticiones y peso del ejercicio.
-     * Calcular y mostrar la repetición máxima (1RM).
-   * Si `opcion` es igual a 3 (Calcular repeticiones totales):
-     * Insertar número de series y número de repeticiones.
-     * Calcular y mostrar el total de repeticiones.
-   * Si `opcion` es igual a 4 (Ver mi rutina de hoy):
-     * Si `rutina_actual` está vacía, mostrar aviso; si no, recorrer e imprimir cada ejercicio.
-   * Si `opcion` es igual a 5 (Editar un ejercicio):
-     * Leer los ejercicios guardados desde `rutinas.txt` en la matriz `rutina_guardada`.
-     * Seleccionar el número de ejercicio y el dato a modificar (peso, series o repeticiones).
-     * Actualizar el valor, recalcular el volumen total y sobrescribir `rutinas.txt` en modo escritura (`"w"`).
-   * Si `opcion` es igual a 6 (Guardar archivo):
-     * Guardar los ejercicios de `rutina_actual` al final de `rutinas.txt` en modo agregar (`"a"`) y vaciar `rutina_actual`.
-   * Si `opcion` es igual a 7 (Ver el historial de rutinas):
-     * Leer cada línea de `rutinas.txt` separada por tabuladores (`\t`) e imprimir el historial completo.
-   * Si `opcion` es igual a 8 (Salir):
-     * Mostrar mensaje de salida y terminar el ciclo.
-5. Fin del ciclo.
+1. Llamar a la funcion principal main().
+2. Definir la constante FACTOR_LB_A_KG = 0.453592 (float).
+3. Iniciar la lista vacia rutina_actual = [] (list) y la variable opcion = 0 (int).
+4. Mientras opcion sea diferente de 8:
+   4.1. Mostrar el menu de opciones del 1 al 8.
+   4.2. Leer y validar opcion (int).
+   4.3. Si opcion es igual a 1 (Agregar ejercicio):
+      4.3.1. Leer nombre_crudo (str) y darle formato con limpiar_nombre_ejercicio().
+      4.3.2. Leer p_ejercicio (float) y unidad (str).
+      4.3.3. Si unidad es igual a "lb", multiplicar p_ejercicio por FACTOR_LB_A_KG; si no, conservar p_ejercicio.
+      4.3.4. Leer num_series (int) y num_rep (int).
+      4.3.5. Calcular volumen (float) con volumen_total().
+      4.3.6. Guardar los datos del ejercicio en una lista y agregarla a rutina_actual.
+   4.4. Si opcion es igual a 2 (Calcular 1RM):
+      4.4.1. Leer num_rep (int) y p_ejercicio (float).
+      4.4.2. Calcular y mostrar la repeticion maxima (float) con repeticion_max().
+   4.5. Si opcion es igual a 3 (Calcular repeticiones totales):
+      4.5.1. Leer num_series (int) y num_rep (int).
+      4.5.2. Calcular y mostrar el total (int) con repeticiones_totales().
+   4.6. Si opcion es igual a 4 (Ver mi rutina de hoy):
+      4.6.1. Si rutina_actual esta vacia, mostrar aviso; si no, recorrer e imprimir cada ejercicio.
+   4.7. Si opcion es igual a 5 (Editar un ejercicio):
+      4.7.1. Leer los datos de rutinas.txt y guardarlos en la matriz rutina_guardada (list).
+      4.7.2. Si rutina_guardada esta vacia, mostrar aviso; si no, leer fila (int), columna (int) y nuevo_valor (float o int).
+      4.7.3. Actualizar el dato, recalcular volumen (float) y sobrescribir rutinas.txt en modo escritura ("w").
+   4.8. Si opcion es igual a 6 (Guardar archivo):
+      4.8.1. Si rutina_actual esta vacia, mostrar aviso; si no, guardar en rutinas.txt en modo agregar ("a") y vaciar rutina_actual.
+   4.9. Si opcion es igual a 7 (Ver el historial de rutinas):
+      4.9.1. Leer cada linea de rutinas.txt separada por tabuladores e imprimir el historial.
+   4.10. Si opcion es igual a 8 (Salir):
+      4.10.1. Mostrar mensaje de salida y dejar opcion en 8.
+   4.11. En otro caso:
+      4.11.1. Mostrar mensaje de entrada no valida.
+5. Fin del ciclo Mientras.
 
 Fin
 
 ### Salida
 
-* Volumen total, repetición máxima (1RM) y repeticiones totales calculadas.
-* Rutina actual en sesión e historial completo guardado en consola.
-* Archivo `rutinas.txt` actualizado con los ejercicios registrados.
+* volumen (float): volumen total levantado por ejercicio.
+* 1RM (float): repeticion maxima estimada.
+* repeticiones_totales (int): total de repeticiones por ejercicio.
+* rutina_actual e historial (list / str): ejercicios mostrados en pantalla.
+* rutinas.txt: archivo de texto con los registros guardados.
 
-## Estructura del proyecto
+## Archivos del proyecto
 
-* `proyecto_final.py`: Programa principal con función `main()`, constante `FACTOR_LB_A_KG` y menú de opciones.
-* `funciones.py`: Biblioteca modular con funciones documentadas de validación, limpieza de cadenas, cálculos y manejo de archivos.
-* `rutinas.txt`: Archivo de texto delimitado por tabuladores (`\t`) para almacenar el historial de rutinas.
-* `correcciones.txt`: Solicitud de reevaluación de criterios en la hoja de competencias.
+* proyecto_final.py: programa principal con funcion main() y menu de opciones.
+* funciones.py: funciones de validacion, limpieza de texto, calculos y manejo de archivos.
+* rutinas.txt: archivo donde se guarda el historial de entrenamientos.
+* correcciones.txt: solicitud de revision del Avance 1.
 
-## Instrucciones de ejecución
+## Como ejecutarlo
 
-1. Guardar `proyecto_final.py` y `funciones.py` en la misma carpeta.
-2. Ejecutar en terminal: `python3 proyecto_final.py`
+1. Tener proyecto_final.py y funciones.py en la misma carpeta.
+2. Ejecutar en terminal: python3 proyecto_final.py
 
 ## Referencias al API de Python 3
 
-* Manejo de archivos (`open`, `with`, `file.write`): https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files
-* Métodos de cadenas (`str.strip`, `str.lower`, `str.title`, `str.split`): https://docs.python.org/3/library/stdtypes.html#string-methods
-* Funciones integradas (`input`, `print`, `int`, `float`, `str`, `len`, `range`): https://docs.python.org/3/library/functions.html
+* Manejo de archivos (open, with, file.write): https://docs.python.org/3/tutorial/inputoutput.html#reading-and-writing-files
+* Metodos de cadenas (str.strip, str.lower, str.title, str.split): https://docs.python.org/3/library/stdtypes.html#string-methods
+* Funciones integradas (input, print, int, float, str, len, range): https://docs.python.org/3/library/functions.html
